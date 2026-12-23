@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-151819-6F35-AlekseyevNewtonDropIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "598ea549d8e52472ddc9003e9fc68e1f033190eeb3985ed8e3fc54e5543f2660",
+      "source": {
+        "revision": "3c2a091b4ae91a1686a1948f71378f11bf6b103a",
+        "path": "README.md",
+        "sha256": "e9f140e20ee5c62954d38440523b7ae499579b1bc4a58c6fcf53625de9f9be77",
+        "authors": [
+          "Max Alekseyev"
+        ],
+        "locator": "OEIS A400649, revision eight, lines two through seven, nine and ten. Fourteen indices, associated counts and the first two examples.",
+        "prior_credit": "Max Alekseyev listed the indices in A400649 and the corresponding counts in A400650. The independent notes by ddanila report a scan through thirty million and separate checks of the fourteen examples. The assertion of completeness beyond the scan comes from the OEIS list."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count.\n\nThe following are exactly the pairs $(q,T(q))$ at all drop indices up to and including the last listed index, in increasing order of $q$.\n\n$(1984,14)$\n\n$(45904,19)$\n\n$(29977903,29)$\n\n$(226862248179812039,63)$\n\n$(446296790519814655,64)$\n\n$(1728559809418909171,66)$\n\n$(6701508294047630105,68)$\n\n$(101002758808388906869,72)$\n\n$(90301588682150969903661,82)$\n\n$(178336877678380570906580,83)$\n\n$(178336877678380570912544,83)$\n\n$(10613823417787443078256323,89)$\n\n$(1255781892287261751206323215,96)$\n\n$(9730468973526866305515404627,99)$\n\nThe least drop index is $1984$, with $T(1984)=14$ and $T(1985)=13$. The second drop index is $45904$, with $T(45904)=19$ and $T(45905)=18$.",
+          "title": "The first fourteen one-step drops in the integer Newton iteration count",
+          "value": "Checking the listed pairs tests occurrence. Certifying the first fourteen also requires excluding intervening indices."
+        },
+        "zh": {
+          "statement": "给定正整数 $q$，令 $x_0=q^2$，按 $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor$$ 迭代。令 $T(q)$ 为首次达到 $x_j=q$ 的下标 $j\\ge0$。若 $T(q)=T(q+1)+1$，称 $q$ 为下降下标。计算 $T(q+1)$ 时把参数换成 $q+1$，从 $(q+1)^2$ 重新开始。\n\n在最后一个所列下标及其之前，全部下降下标与步数组成的数对 $(q,T(q))$ 按 $q$ 递增排列如下。\n\n$(1984,14)$\n\n$(45904,19)$\n\n$(29977903,29)$\n\n$(226862248179812039,63)$\n\n$(446296790519814655,64)$\n\n$(1728559809418909171,66)$\n\n$(6701508294047630105,68)$\n\n$(101002758808388906869,72)$\n\n$(90301588682150969903661,82)$\n\n$(178336877678380570906580,83)$\n\n$(178336877678380570912544,83)$\n\n$(10613823417787443078256323,89)$\n\n$(1255781892287261751206323215,96)$\n\n$(9730468973526866305515404627,99)$\n\n首个下降下标为 $1984$，且 $T(1984)=14$，$T(1985)=13$。第二个下降下标为 $45904$，且 $T(45904)=19$，$T(45905)=18$。",
+          "title": "整数牛顿迭代步数恰好减少一步的前十四个下标",
+          "value": "逐对计算可以确认每处下降。要确认它们恰为前十四处，还须排除中间的其他下降。"
+        }
+      }
+    }
+  }
 }
