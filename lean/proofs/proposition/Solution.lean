@@ -1,5 +1,5 @@
 import Target
-import Modules.NewtonAll
+import NewtonAll
 
 private theorem newtonPoint.hit (q t : ℕ) (h : NewtonInterval.certify ⟨q,q,t⟩ = true) :
     alekseyevHit q t :=

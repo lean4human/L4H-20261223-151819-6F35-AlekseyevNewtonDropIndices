@@ -1,4 +1,4 @@
-import Modules.NewtonIntervalCore
+import NewtonIntervalCore
 
 namespace NewtonInterval
 
