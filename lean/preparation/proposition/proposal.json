@@ -1,0 +1,219 @@
+{
+  "clauses": [
+    {
+      "excerpt": "floor((x + floor(q^2/x))/2)",
+      "id": "step",
+      "lean_fragment": "(x + q ^ 2 / x) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "starting with x = q^2",
+      "id": "start",
+      "lean_fragment": "(alekseyevStep q)^[t] (q ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until it reaches x = q",
+      "id": "hit",
+      "lean_fragment": "(alekseyevStep q)^[t] (q ^ 2) = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until it reaches",
+      "id": "first",
+      "lean_fragment": "∀ i : ℕ, i < t → (alekseyevStep q)^[i] (q ^ 2) ≠ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A327008(q+1) = A327008(q) - 1",
+      "id": "drops",
+      "lean_fragment": "∃ k : ℕ, alekseyevHit q (k + 1) ∧ alekseyevHit (q + 1) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "9730468973526866305515404627",
+      "id": "limit",
+      "lean_fragment": "q ≤ 9730468973526866305515404627",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indices q at which A327008 decreases",
+      "id": "all",
+      "lean_fragment": "alekseyevDrop q ↔ q ∈ alekseyevEntries.map Prod.fst",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Values A327008(a(n)) are listed in A400650",
+      "id": "count",
+      "lean_fragment": "alekseyevHit entry.1 entry.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A327008(q+1) = A327008(q) - 1",
+      "id": "right",
+      "lean_fragment": "alekseyevHit (entry.1 + 1) (entry.2 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A327008(1984) = 14",
+      "id": "firstpair",
+      "lean_fragment": "(1984,14)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A327008(45904) = 19",
+      "id": "secondpair",
+      "lean_fragment": "(45904,19)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1984",
+      "id": "one",
+      "lean_fragment": "(1984,14)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "45904",
+      "id": "two",
+      "lean_fragment": "(45904,19)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "29977903",
+      "id": "three",
+      "lean_fragment": "(29977903,29)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "226862248179812039",
+      "id": "four",
+      "lean_fragment": "(226862248179812039,63)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "446296790519814655",
+      "id": "five",
+      "lean_fragment": "(446296790519814655,64)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1728559809418909171",
+      "id": "six",
+      "lean_fragment": "(1728559809418909171,66)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6701508294047630105",
+      "id": "seven",
+      "lean_fragment": "(6701508294047630105,68)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "101002758808388906869",
+      "id": "eight",
+      "lean_fragment": "(101002758808388906869,72)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "90301588682150969903661",
+      "id": "nine",
+      "lean_fragment": "(90301588682150969903661,82)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "178336877678380570906580",
+      "id": "ten",
+      "lean_fragment": "(178336877678380570906580,83)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "178336877678380570912544",
+      "id": "eleven",
+      "lean_fragment": "(178336877678380570912544,83)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "10613823417787443078256323",
+      "id": "twelve",
+      "lean_fragment": "(10613823417787443078256323,89)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1255781892287261751206323215",
+      "id": "thirteen",
+      "lean_fragment": "(1255781892287261751206323215,96)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "9730468973526866305515404627",
+      "id": "fourteen",
+      "lean_fragment": "(9730468973526866305515404627,99)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3c2a091b4ae91a1686a1948f71378f11bf6b103a",
+  "reading": {
+    "en": {
+      "contribution": "Checking the listed pairs tests occurrence. Certifying the first fourteen also requires excluding intervening indices.",
+      "credit": "Max Alekseyev listed the indices in A400649 and the corresponding counts in A400650. The independent notes by ddanila report a scan through thirty million and separate checks of the fourteen examples. The assertion of completeness beyond the scan comes from the OEIS list.",
+      "motivation": "The same iteration count occurs at two different drop indices. Which indices occur up to the last one in the table?",
+      "statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count.\n\nThe following are exactly the pairs $(q,T(q))$ at all drop indices up to and including the last listed index, in increasing order of $q$.\n\n$(1984,14)$\n\n$(45904,19)$\n\n$(29977903,29)$\n\n$(226862248179812039,63)$\n\n$(446296790519814655,64)$\n\n$(1728559809418909171,66)$\n\n$(6701508294047630105,68)$\n\n$(101002758808388906869,72)$\n\n$(90301588682150969903661,82)$\n\n$(178336877678380570906580,83)$\n\n$(178336877678380570912544,83)$\n\n$(10613823417787443078256323,89)$\n\n$(1255781892287261751206323215,96)$\n\n$(9730468973526866305515404627,99)$\n\nThe least drop index is $1984$, with $T(1984)=14$ and $T(1985)=13$. The second drop index is $45904$, with $T(45904)=19$ and $T(45905)=18$.",
+      "title": "The first fourteen one-step drops in the integer Newton iteration count"
+    },
+    "zh": {
+      "contribution": "逐对计算可以确认每处下降。要确认它们恰为前十四处，还须排除中间的其他下降。",
+      "credit": "Max Alekseyev 在 A400649 列出下标，在 A400650 列出对应的步数。ddanila 的独立笔记报告了截至三千万的扫描和十四组逐项核对。超出扫描范围的完整性主张来自 OEIS 原表。",
+      "motivation": "两处不同的下降下标可以对应相同的步数。在表中最后一个下标之前及该处，究竟有哪些下降下标？",
+      "statement": "给定正整数 $q$，令 $x_0=q^2$，按 $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor$$ 迭代。令 $T(q)$ 为首次达到 $x_j=q$ 的下标 $j\\ge0$。若 $T(q)=T(q+1)+1$，称 $q$ 为下降下标。计算 $T(q+1)$ 时把参数换成 $q+1$，从 $(q+1)^2$ 重新开始。\n\n在最后一个所列下标及其之前，全部下降下标与步数组成的数对 $(q,T(q))$ 按 $q$ 递增排列如下。\n\n$(1984,14)$\n\n$(45904,19)$\n\n$(29977903,29)$\n\n$(226862248179812039,63)$\n\n$(446296790519814655,64)$\n\n$(1728559809418909171,66)$\n\n$(6701508294047630105,68)$\n\n$(101002758808388906869,72)$\n\n$(90301588682150969903661,82)$\n\n$(178336877678380570906580,83)$\n\n$(178336877678380570912544,83)$\n\n$(10613823417787443078256323,89)$\n\n$(1255781892287261751206323215,96)$\n\n$(9730468973526866305515404627,99)$\n\n首个下降下标为 $1984$，且 $T(1984)=14$，$T(1985)=13$。第二个下降下标为 $45904$，且 $T(45904)=19$，$T(45905)=18$。",
+      "title": "整数牛顿迭代步数恰好减少一步的前十四个下标"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-151819-6F35-AlekseyevNewtonDropIndices",
+  "review_scope": {
+    "boundary_cases": "The first root is one and the last listed root is included. The right neighbor at the endpoint is tested even though it lies outside the index interval.",
+    "correspondence": {
+      "conclusion": "The first coordinates are exactly the drop indices in range. The two first hit counts at each listed pair are the second coordinate and one less, respectively.",
+      "correspondence": "The biconditional enforces completeness on the interval. All listed counts are positive. Subtraction by one in the right count is therefore exact. The first root is one and the last listed root is included. The right neighbor at the endpoint is tested even though it lies outside the index interval.",
+      "definitions": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+      "hypotheses": "Positive indices at most the last listed index for the interval assertion, and every pair in the printed list for the count assertion.",
+      "reviewer": "site-review-jR4Iab-tYVclqv4iuvF56YKCjXZOrn4zBcKJgMKmG-8",
+      "scope": "The first root is one and the last listed root is included. The right neighbor at the endpoint is tested even though it lies outside the index interval.",
+      "source_statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count.\n\nThe following are exactly the pairs $(q,T(q))$ at all drop indices up to and including the last listed index, in increasing order of $q$.\n\n$(1984,14)$\n\n$(45904,19)$\n\n$(29977903,29)$\n\n$(226862248179812039,63)$\n\n$(446296790519814655,64)$\n\n$(1728559809418909171,66)$\n\n$(6701508294047630105,68)$\n\n$(101002758808388906869,72)$\n\n$(90301588682150969903661,82)$\n\n$(178336877678380570906580,83)$\n\n$(178336877678380570912544,83)$\n\n$(10613823417787443078256323,89)$\n\n$(1255781892287261751206323215,96)$\n\n$(9730468973526866305515404627,99)$\n\nThe least drop index is $1984$, with $T(1984)=14$ and $T(1985)=13$. The second drop index is $45904$, with $T(45904)=19$ and $T(45905)=18$."
+    },
+    "dependencies": "Natural numbers, integer division, function iteration, first hit predicates, finite lists and ordered pairs.",
+    "domains": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+    "nonvacuity": "The interval includes both examples. The two equal counts in the tenth and eleventh rows occur at distinct roots.",
+    "preparer": "site-publication-3c2a091b4ae91a1686a1948f71378f11bf6b103a",
+    "reviewer": "site-review-jR4Iab-tYVclqv4iuvF56YKCjXZOrn4zBcKJgMKmG-8",
+    "source_sha256": "e9f140e20ee5c62954d38440523b7ae499579b1bc4a58c6fcf53625de9f9be77",
+    "target_digest": "598ea549d8e52472ddc9003e9fc68e1f033190eeb3985ed8e3fc54e5543f2660"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max Alekseyev"
+    ],
+    "locator": "OEIS A400649, revision eight, lines two through seven, nine and ten. Fourteen indices, associated counts and the first two examples.",
+    "path": "README.md",
+    "prior_credit": "Max Alekseyev listed the indices in A400649 and the corresponding counts in A400650. The independent notes by ddanila report a scan through thirty million and separate checks of the fourteen examples. The assertion of completeness beyond the scan comes from the OEIS list.",
+    "revision": "3c2a091b4ae91a1686a1948f71378f11bf6b103a",
+    "sha256": "e9f140e20ee5c62954d38440523b7ae499579b1bc4a58c6fcf53625de9f9be77"
+  },
+  "source_digest": "e9f140e20ee5c62954d38440523b7ae499579b1bc4a58c6fcf53625de9f9be77",
+  "sources": {
+    "README.md": {
+      "sha256": "e9f140e20ee5c62954d38440523b7ae499579b1bc4a58c6fcf53625de9f9be77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Function.Iterate\nimport Mathlib.Data.Nat.Basic\n\ndef alekseyevStep (q x : ℕ) : ℕ :=\n  (x + q ^ 2 / x) / 2\n\ndef alekseyevHit (q t : ℕ) : Prop :=\n  (alekseyevStep q)^[t] (q ^ 2) = q ∧\n  ∀ i : ℕ, i < t → (alekseyevStep q)^[i] (q ^ 2) ≠ q\n\ndef alekseyevDrop (q : ℕ) : Prop :=\n  0 < q ∧ ∃ k : ℕ, alekseyevHit q (k + 1) ∧ alekseyevHit (q + 1) k\n\ndef alekseyevEntries : List (ℕ × ℕ) :=\n  [(1984,14),(45904,19),(29977903,29),(226862248179812039,63),\n   (446296790519814655,64),(1728559809418909171,66),(6701508294047630105,68),\n   (101002758808388906869,72),(90301588682150969903661,82),\n   (178336877678380570906580,83),(178336877678380570912544,83),\n   (10613823417787443078256323,89),(1255781892287261751206323215,96),\n   (9730468973526866305515404627,99)]\n\ndef wishpool_target_prop : Prop :=\n  (∀ q : ℕ, 0 < q → q ≤ 9730468973526866305515404627 →\n    (alekseyevDrop q ↔ q ∈ alekseyevEntries.map Prod.fst)) ∧\n  ∀ entry ∈ alekseyevEntries,\n    alekseyevHit entry.1 entry.2 ∧ alekseyevHit (entry.1 + 1) (entry.2 - 1)\n",
+    "state": "preparing",
+    "target_digest": "598ea549d8e52472ddc9003e9fc68e1f033190eeb3985ed8e3fc54e5543f2660"
+  },
+  "target_id": "proposition"
+}
